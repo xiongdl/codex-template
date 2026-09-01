@@ -23,7 +23,9 @@ Projects instantiated from this template should progressively become:
 
 ## Workspace Model
 
-The template is a lean workspace for AI governance, project-level documentation, orchestration, and repository composition. Implementation may live in one or more native child Git repositories. `docs/`, `scripts/`, and `third_party/` are useful conventions; no generic implementation or test directory is prescribed.
+The template is a lean workspace for AI governance, project-level documentation, orchestration, and repository composition. Implementation may live in one or more independent managed Git repositories. `docs/`, `scripts/`, and `third_party/` are useful conventions; no generic implementation or test directory is prescribed.
+
+Every repository modified by an Engineering Task follows the same repository-local Git lifecycle. Multi-repository Tasks compose those lifecycles according to explicit dependencies and use one Task-level Review Target and conclusion. Repositories used only for inspection or verification are affected but unmodified and require no Task Branch, Review Commit, or integration operation.
 
 If there is no valid Git `HEAD`, `AGENTS.md` automatically routes Codex to `.ai/PROJECT_INIT.md` for Bootstrap and the Initial Commit. Users do not need to request a separate Project Definition task.
 

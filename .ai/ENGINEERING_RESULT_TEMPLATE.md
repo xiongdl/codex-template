@@ -17,7 +17,7 @@ For an approved `CHANGE`, use `AWAITING_DISPOSITION`: this report precedes integ
 
 ## Repository State
 
-For a multi-repository Task, repeat these identity fields for the workspace and every modified child. Local completion does not require remote publication.
+Repeat these identity fields for every modified repository. Do not require a workspace entry when the workspace is not modified. Local completion does not require remote publication.
 
 - Repository Changes: `YES | NO`
 - Task Branch: `NOT_APPLICABLE | task/...`
@@ -29,6 +29,10 @@ For a multi-repository Task, repeat these identity fields for the workspace and 
 - Working Tree:
 - Remote Publication: `NOT_AUTHORIZED | NOT_PUBLISHED | PUBLISHED`
 
+### Affected but Unmodified Repositories
+
+Record any affected but unmodified repository whose inspection, verification evidence, or working-tree state matters to disposition. Use `NONE` when not applicable. These repositories have no Task Branch, Review Commit, Approved Commit, or integration operation solely due to Task participation.
+
 For `READ_ONLY + COMPLETED`, Repository Changes = `NO` and Independent Review = `NOT_APPLICABLE`.
 
 For `CHANGE + AWAITING_DISPOSITION`, Independent Review = `APPROVED` and was performed by Codex B in a new Codex session explicitly created by the human user, Reviewed Commit == Approved Commit, and Integrated Commit = `PENDING_EXPLICIT_INTEGRATE`.
@@ -37,7 +41,8 @@ For `CHANGE + AWAITING_DISPOSITION`, Independent Review = `APPROVED` and was per
 
 ## Independent Review
 
-- Status: `NOT_APPLICABLE | APPROVED | CHANGES_REQUESTED`
+- Final Task Review Target: `NOT_APPLICABLE | <repository-specific Base Commit..Review Commit pairs>`
+- Final Task-level Status: `NOT_APPLICABLE | APPROVED | CHANGES_REQUESTED`
 - Performed in human-created Codex B session: `NOT_APPLICABLE | YES`
 - Review Prompt and Review Report manually transferred by human user: `NOT_APPLICABLE | YES`
 - Review Attempts:

@@ -45,7 +45,7 @@ Understand
 
 Codex A is the Implementation Owner. Codex B is the read-only Review Owner and MUST NOT modify the implementation under review. A qualifying Codex B MUST run in a new Codex session explicitly created by the human user; internal or sub-agent reviewers are informational only. ChatGPT / Design Owner owns requirements, architecture, material decisions, Task Contracts, and Engineering Task decomposition.
 
-Before Normal Engineering work, read `.ai/AI_HANDOFF_PROTOCOL.md` and `.ai/GIT_WORKFLOW.md`. Task Type is immutable and limited to `READ_ONLY` and `CHANGE`. Every `CHANGE` has a workspace `task/*` branch and Review Commit and requires committed-state Independent Review, approval, and ff-only local integration before `COMPLETED`.
+Before Normal Engineering work, read `.ai/AI_HANDOFF_PROTOCOL.md` and `.ai/GIT_WORKFLOW.md`. Task Type is immutable and limited to `READ_ONLY` and `CHANGE`. Every `CHANGE` has one `task/*` Task Branch and Review Commit in each modified repository and requires one Task-level committed-state Independent Review, approval, and dependency-consistent ff-only local integration before `COMPLETED`. Affected but unmodified repositories require no Task Branch, Review Commit, or integration operation.
 
 At review-ready state, Codex A creates the Review Commit and formal Codex Review Prompt, then stops. The human user creates the new Codex B session, transfers the prompt, and returns the formal Codex Review Report to Codex A. After approval, Codex A produces the Engineering Result Report and stops again. Integration, revision, or abort requires a new explicit post-ERR prompt reflecting the ChatGPT / Design Owner and human decision.
 
@@ -58,8 +58,8 @@ Begin with task-relevant context and targeted searches, then expand inspection w
 1. Read the relevant portions of `docs/ARCHITECTURE.md`.
 2. Read `docs/PROJECT_STATUS.md`.
 3. Read `docs/REPRODUCIBILITY.md` when environment/build/result reproduction matters.
-4. Identify the affected workspace and child repositories.
-5. Read relevant repository-local instructions without injecting workspace governance into child repositories.
+4. Identify all modified and affected but unmodified repositories plus their dependencies.
+5. Read relevant repository-local instructions without injecting one repository's governance into another.
 6. Read relevant design, decision, and interface docs.
 7. Inspect implementation, tests, automation, and configuration.
 8. Identify existing invariants.

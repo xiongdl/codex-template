@@ -11,9 +11,9 @@
 Every Task Contract has an immutable Task ID and Task Type plus a Revision. Task Type is limited to:
 
 - `READ_ONLY`: repository modification is not authorized, no task branch is required, and Independent Review is `NOT_APPLICABLE`.
-- `CHANGE`: modification is authorized within scope, exactly one dedicated workspace `task/*` branch is required, changed child repositories may each use at most one associated Task Branch, and Independent Review is mandatory before completion.
+- `CHANGE`: modification is authorized within scope, exactly one dedicated `task/*` Task Branch is required in each modified repository, and one Task-level Independent Review of the complete Task Review Target is mandatory before completion.
 
-Every `CHANGE` Task resolves one immutable workspace Base Branch: the explicit Task Contract Base Branch when provided, otherwise the repository Default Base Branch. The same Base Branch is the workspace Task Branch creation source and final merge target. A multi-repository Task additionally resolves one stable Base Branch and at most one Task Branch for each modified child repository.
+Every `CHANGE` Task identifies its modified repositories. Each modified repository resolves one immutable Base Branch: the repository-specific Task Contract Base Branch when provided, otherwise that repository's Default Base Branch. For that repository, the same Base Branch is the Task Branch creation source and final merge target. Affected but unmodified repositories may contribute inspection or verification evidence but require no lifecycle artifacts solely because they participate in the Task.
 
 Task Type is immutable. A `READ_ONLY` task that discovers required changes returns to the Design Owner for a new `CHANGE` Task Contract. Revisions may clarify the same Task but do not reset Review Attempt count.
 
@@ -42,17 +42,17 @@ The Review Prompt visibly separates the inherited Core from Codex A-produced imp
 
 An Engineering Task SHOULD represent one coherent engineering objective, not one command, file, repository, or implementation step. Related activities may share a Task when they form a reviewable scope and meaningful acceptance boundary. Separate genuinely independent objectives when dependencies, risks, review context, acceptance boundaries, or failure independence materially differ. Governance should reduce engineering risk without unnecessary Task administration.
 
-Codex A1 → Codex A2 continuation of the same Implementation Owner role needs no formal Session Handoff artifact. It preserves Task ID, Task Type, Task Contract identity, task branch, and Review Attempt count. Repository state, Task Contract, commits, and Review Reports are the system of record. Checkpoint commits are not Review Commits.
+Codex A1 → Codex A2 continuation of the same Implementation Owner role needs no formal Session Handoff artifact. It preserves Task ID, Task Type, Task Contract identity, Task Branches, and Review Attempt count. Repository state, Task Contract, commits, and Review Reports are the system of record. Checkpoint commits are not Review Commits.
 
 ## Independent Review
 
 For every `CHANGE`, Independent Review MUST be performed by Codex B in a new Codex session explicitly created by the human user. The human user manually supplies Codex A's formal Codex Review Prompt to that session and returns Codex B's formal Codex Review Report to Codex A.
 
-Codex A implements, verifies, commits, and identifies Base Branch, Base Commit, Task Branch, and Review Commit. Formal review targets committed repository state: the Review Commit must be task branch `HEAD`, and working-tree-only review is invalid. Once the Codex Review Prompt is ready, Codex A MUST stop review execution in the Implementation Owner session. The next workflow action belongs to the human user, who explicitly creates the new Codex B session and transfers the prompt.
+Codex A implements, verifies, commits, and identifies Base Branch, Base Commit, Task Branch, and Review Commit for every modified repository. Together those repository-specific targets form the complete Task Review Target. Each Review Commit must be its repository's Task Branch `HEAD`; affected but unmodified repositories require no Review Commit, and working-tree-only review is invalid. Once the Codex Review Prompt is ready, Codex A MUST stop review execution in the Implementation Owner session. The next workflow action belongs to the human user, who explicitly creates the new Codex B session and transfers the prompt.
 
 Codex A self-review, same-session role switching, internal reviewer contexts, sub-agent or delegated reviewers, hidden or automatically spawned reviewer contexts, and any reviewer context not explicitly created as a new Codex session by the human user do not satisfy the Independent Review Gate. They may be supplementary informational checks only: they do not count as formal Independent Review, do not consume Review Attempt count, cannot authorize integration, and cannot produce a qualifying `APPROVED`. Internal-agent isolation is not evaluated for eligibility.
 
-Codex B reviews the full `Base Commit..Review Commit` diff and repository at the Review Commit. Codex A's implementation narrative is not evidence of correctness. Review Result is limited to:
+Codex B performs one Task-level review of the complete Task Review Target: every modified repository's full `Base Commit..Review Commit` diff and repository at its Review Commit, plus relevant cross-repository consistency. Codex A's implementation narrative is not evidence of correctness. Review Result is limited to:
 
 Codex B uses a lightweight but independent `Understand → Inspect → Challenge → Verify` review. It inspects the complete committed Task change set and relevant surrounding context, asks where the implementation could be materially wrong, and runs targeted additional checks when they increase confidence. It does not default to exhaustive repository scanning or mechanically repeat Codex A's complete verification suite.
 
@@ -77,7 +77,7 @@ Task Contract revision must not hide or waive a genuine implementation defect. I
 
 Maximum Review Attempts = 3 per Task ID. The count survives Task Contract revisions and session continuation. A third `CHANGES_REQUESTED` produces Engineering Status `BLOCKED` and Blocked Reason `REVIEW_LIMIT_REACHED`.
 
-Approval is bound to the exact Approved Commit. Any modification after approval or rebase invalidates approval and requires re-verification and new Independent Review.
+Approval is bound to the exact Approved Commit in every modified repository and to the complete Task Review Target. Any modification after approval or rebase invalidates approval and requires re-verification and new Independent Review.
 
 ## Engineering Result and Post-ERR Decision
 
