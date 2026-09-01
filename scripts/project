@@ -24,7 +24,7 @@ EOF
   status)
     cat <<'EOF'
 Project capability status:
-  verify: NOT_CONFIGURED
+  verify: AVAILABLE
   setup:  NOT_IMPLEMENTED
   build:  NOT_IMPLEMENTED
   test:   NOT_IMPLEMENTED
@@ -32,8 +32,44 @@ Project capability status:
 EOF
     ;;
   verify)
-    echo "verify: NOT_CONFIGURED — define the supported project baseline during Bootstrap." >&2
-    exit 2
+    root="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+    failures=0
+
+    required_paths='
+README.md
+AGENTS.md
+CHATGPT.md
+VERSION
+CHANGELOG.md
+scripts/project
+.ai/WORKFLOW.md
+.ai/AI_HANDOFF_PROTOCOL.md
+.ai/GIT_WORKFLOW.md
+.ai/TASK_READINESS.md
+.ai/CODEX_TASK_TEMPLATE.md
+.ai/CODEX_REVIEW_PROMPT_TEMPLATE.md
+.ai/CODEX_REVIEW_REPORT_TEMPLATE.md
+.ai/ENGINEERING_RESULT_TEMPLATE.md
+'
+
+    for rel in $required_paths; do
+      if [ ! -s "$root/$rel" ]; then
+        echo "FAIL: required baseline file is missing or empty: $rel" >&2
+        failures=$((failures + 1))
+      fi
+    done
+
+    if [ ! -x "$root/scripts/project" ]; then
+      echo "FAIL: supported entry point is not executable: scripts/project" >&2
+      failures=$((failures + 1))
+    fi
+
+    if [ "$failures" -ne 0 ]; then
+      echo "verify: FAILED ($failures baseline invariant(s) violated)" >&2
+      exit 1
+    fi
+
+    echo "verify: PASS — project-agnostic template baseline is intact"
     ;;
   setup|build|test|clean)
     echo "$cmd: NOT_IMPLEMENTED" >&2

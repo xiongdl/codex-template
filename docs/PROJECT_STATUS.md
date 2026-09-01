@@ -9,7 +9,7 @@
 | Modularity | TBD | |
 | Extensibility | TBD | |
 | Testability | TBD | |
-| Automation | TBD | |
+| Automation | AVAILABLE | Native project-agnostic baseline verification is available through `./scripts/project verify`. |
 | Reproducibility | TBD | |
 | Traceability | TBD | |
 | Maintainability | TBD | |
@@ -27,7 +27,7 @@
 |---|---|---|
 | Build | TBD | |
 | Tests | NOT_IMPLEMENTED | Replace with the project's actual native test boundary. |
-| Verify | TBD | Must cover only currently supported claims. |
+| Verify | AVAILABLE | Checks only the distributable template's required baseline files and executable project entry point. |
 
 ## Completed
 

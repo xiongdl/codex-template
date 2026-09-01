@@ -44,6 +44,8 @@ State `NOT_IMPLEMENTED` or `UNAVAILABLE` when test is not yet supported.
 
 Document exactly which currently claimed baseline and capabilities this validates. Do not imply unsupported capabilities were checked.
 
+The initial template verifier checks the required human and AI entry points, workflow and handoff contracts, version records, and executable `scripts/project` entry point. It is deterministic, read-only, offline, and deliberately excludes project-specific build, test, runtime, deployment, and repository-composition assumptions.
+
 ## Status
 
 ```bash

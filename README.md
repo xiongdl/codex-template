@@ -35,6 +35,8 @@ Where practical:
 
 `./scripts/project status` observes current capability without modification. `./scripts/project verify` validates the currently supported baseline. `setup`, `build`, `test`, and `clean` are enabled incrementally when the real project requires them.
 
+The native verifier is immediately available without network access. It checks that the template's required human, AI-workflow, versioning, and automation entry points are present and non-empty, and that `scripts/project` remains executable. It does not assume or validate a project-specific language, build, test, runtime, deployment, or child-repository layout.
+
 Human users, Codex, and CI should prefer the same project entry points.
 
 Workspace engineering environments are composed with Environment Modules when actual project needs justify a validated combination. Formal engineering documents use AsciiDoc source and PDF delivery; repository guidance remains Markdown. See `docs/REPRODUCIBILITY.md`.
